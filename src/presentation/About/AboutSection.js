@@ -1,6 +1,5 @@
 'use strict';
 
-import { ELEMENT_TYPE } from "../../modules/common/Constants.js"
 import { siteMeta } from "../../modules/site/siteMeta.js";
 import { SiteLibrary } from "../../modules/common/SiteLibrary.js";
 
@@ -27,7 +26,7 @@ export class AboutSection {
 
   renderPhoto() {  
     this.aboutPhotoElement = SiteLibrary.addChildElement(
-      ELEMENT_TYPE.DIV, 
+      'div', 
       this.aboutSectionElement, 
       siteMeta.about.photoZoneId
     );
@@ -51,7 +50,7 @@ export class AboutSection {
 
   renderProfile() {    
     const profile_box = SiteLibrary.addChildElement(
-      ELEMENT_TYPE.DIV,
+      'div',
       this.aboutSectionElement,
       siteMeta.about.profileBoxId
     );
@@ -69,7 +68,7 @@ export class AboutSection {
   }
 
   createSpecsElement() {
-    const specs_element = document.createElement(ELEMENT_TYPE.DIV);
+    const specs_element = document.createElement('div');
     specs_element.id = siteMeta.about.specsId;
 
     const data = this.aboutService.aboutData.specs;
@@ -83,7 +82,7 @@ export class AboutSection {
   }
 
   createContactsElement() {
-    const contacts_element = document.createElement(ELEMENT_TYPE.DIV);
+    const contacts_element = document.createElement('div');
     contacts_element.id = siteMeta.about.contactsId;
 
     const data = this.aboutService.aboutData.contacts;
@@ -117,7 +116,7 @@ export class AboutSection {
   createThumbnailList() {
     const frag = document.createDocumentFragment();
 
-    const thumbnail_element = document.createElement(ELEMENT_TYPE.DIV);
+    const thumbnail_element = document.createElement('div');
     thumbnail_element.id = siteMeta.about.thumbnailsId;
     
     const data = this.aboutService.aboutData.photos.get('photos_data');

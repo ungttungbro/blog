@@ -5,20 +5,20 @@ import { shell } from './modules/shell/Shell.js';
 import { MainService } from './service/MainService.js';
 import { BlogService } from './service/BlogService.js';
 
-import { WritingsController } from './presentation/controllers/WritingsController.js';
-import { LifelogController } from './presentation/controllers/LifelogController.js';
-import { ArchiveController } from './presentation/controllers/ArchiveController.js';
-import { ReflectionController } from './presentation/controllers/ReflectionController.js';
-import { PhotologController } from './presentation/controllers/PhotologController.js';
-import { DeepLinkController } from './presentation/controllers/DeepLinkController.js';
+import { WritingsController } from './presentation/Writings/WritingsController.js';
+import { LifelogController } from './presentation/Lifelog/LifelogController.js';
+import { ArchiveController } from './presentation/Archive/ArchiveController.js';
+import { ReflectionController } from './presentation/Reflection/ReflectionController.js';
+import { PhotologController } from './presentation/photolog/PhotologController.js';
+import { DeepLinkController } from './presentation/DeepLink/DeepLinkController.js';
 
-import { AboutSection } from './presentation/views/AboutSection.js';
-import { LinksSection } from './presentation/views/LinksSection.js';
-import { WritingsSection } from './presentation/views/WritingsSection.js';
-import { LifelogSection } from './presentation/views/LifelogSection.js';
-import { ArchiveSection } from './presentation/views/ArchiveSection.js';
-import { ReflectionSection } from './presentation/views/ReflectionSection.js';
-import { PhotologSection } from './presentation/views/PhotologSection.js';
+import { AboutSection } from './presentation/About/AboutSection.js';
+import { LinksSection } from './presentation/Links/LinksSection.js';
+import { WritingsSection } from './presentation/Writings/WritingsSection.js';
+import { LifelogSection } from './presentation/Lifelog/LifelogSection.js';
+import { ArchiveSection } from './presentation/Archive/ArchiveSection.js';
+import { ReflectionSection } from './presentation/Reflection/ReflectionSection.js';
+import { PhotologSection } from './presentation/photolog/PhotologSection.js';
 
 export default class Main {
   constructor() {
