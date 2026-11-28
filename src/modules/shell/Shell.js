@@ -3,11 +3,9 @@
 import { SiteLibrary } from "../common/SiteLibrary.js";
 import { ViewerStateManager } from "../viewerWindow/ViewerStateManager.js";
 import { TaskStateManager } from "../taskbar/TaskStateManager.js";
-import { ProcessRegistry } from "./ProcessRegistry.js";
 import { ViewerWindowProcessRegistry  } from "../viewerWindow/ViewerWindowProcessRegistry.js";
 import { TaskBarProcessRegistry  } from "../taskbar/TaskBarProcessRegistry.js";
 import { taskbar } from "../taskbar/TaskBar.js";
-import { siteMeta } from "../site/siteMeta.js";
 import { Templates } from "../site/Templates.js";
 
 const TASKBAR_CONSTANTS = Object.freeze({
@@ -34,7 +32,6 @@ export class Shell {
         taskbar.groupTypeData = GROUP_CONFIG;
         
         this.showTaskBar();
-        this.registSiteFunction();
         this.registTaskBarFunction();
         this.registViewerFunction();    
         
@@ -139,12 +136,6 @@ export class Shell {
 
             taskbar.taskBarElement.dataset.column = columnCount;
         }
-
-        ProcessRegistry.get('updateSection', 'function')?.(
-            siteMeta.getSectionTitleCharLengths(),
-            siteMeta.getSectionSummaryCharLengths(), 
-            siteMeta.getSectionWeights()
-        );  
     }
 
     showTaskBar() {
@@ -386,64 +377,6 @@ export class Shell {
                 TaskStateManager.removeTask(group_key, task_item_id);
                 ViewerStateManager.removeGroup(viewer_id);
                 taskbar.unmount(task_item_id, viewer_id);
-            }
-        };
-
-        return snapshot;
-    }
-     
-    registSiteFunction() {
-        ProcessRegistry.register('updateSection', this.registUpdateSectionSnapshot());
-    }
-
-    registUpdateSectionSnapshot() {
-        const snapshot = {
-            ['process-name']: 'update-section',
-            ['function']: (section_title_char_lengths, section_summary_char_lengths, weights) => {
-                const columnCount = Number(taskbar.taskBarElement.dataset.column);
-                let revisedWeight = 1;
-
-                Object.entries(section_title_char_lengths).forEach(([section, length]) => {
-                    const element = document.getElementById('blog-' + section);
-                    if (!element) return;
-
-                    if (columnCount === 3) { revisedWeight = weights[section][0]; }
-                    if (columnCount === 2) {  revisedWeight = weights[section][1]; }
-                    if (columnCount === 1) {  revisedWeight = weights[section][2]; }
-
-                    const titles = element.querySelectorAll('.title');               
-                    titles.forEach(title => {
-                        if (!title.dataset.original) {
-                            title.dataset.original = title.textContent; // 최초 한 번만 저장
-                        }
-
-                        title.textContent = SiteLibrary.truncateText(
-                            title.dataset.original, 
-                            length * revisedWeight[0]
-                        );
-                    });
-                });
-                
-                Object.entries(section_summary_char_lengths).forEach(([section, length]) => {                    
-                    const element = document.getElementById('blog-' + section);                    
-                    if (!element) return;
-
-                    if (columnCount === 3) { revisedWeight = weights[section][0]; }
-                    if (columnCount === 2) { revisedWeight = weights[section][1]; }
-                    if (columnCount === 1) {  revisedWeight = weights[section][2]; }
-                    
-                    const summaries = element.querySelectorAll('.summary');               
-                    summaries.forEach(summary => {
-                        if (!summary.dataset.original) {
-                            summary.dataset.original = summary.textContent; // 최초 한 번만 저장
-                        }
-
-                        summary.textContent = SiteLibrary.truncateText(
-                            summary.dataset.original, 
-                            length * revisedWeight[1]
-                        );
-                    });
-                });  
             }
         };
 
