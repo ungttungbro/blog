@@ -63,10 +63,10 @@ export class LifelogController {
         }
 
         Templates.openPost(
-            config.listViewerId,
-            config.blogTypeName,
-            config.sectionHeaderIcon,
-            config.sectionListName,
+            config.ListViewerId,
+            config.SectionTypeName,
+            config.SectionHeaderIcon,
+            config.CaptionText,
             'landscape', 1.9, 1.2, 0, 0,
             items,
             null,

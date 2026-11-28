@@ -2,7 +2,7 @@
 
 import { SiteLibrary } from "../../modules/common/SiteLibrary.js";
 import { Templates } from "../../modules/site/Templates.js";
-import { siteMeta } from "../../modules/site/siteMeta.js";
+import { PhotologConfig } from "./PhotologConfig.js";
 
 export class PhotologSection {
     constructor() {
@@ -49,28 +49,25 @@ export class PhotologSection {
     }
 
     createSection(el, data) {
-        const section_meta_data = siteMeta.selectSectionConfig(this._SECTION_NAME);
-        if(!section_meta_data) return;
-
         const section_header_click_handler = this.getSectionHeaderClickHandler();
-        const section_header = this.generateSectionHeader(section_meta_data, section_header_click_handler);
-        Templates.createSectionHeaderEvent(section_header, section_meta_data.captionId);
+        const section_header = this.generateSectionHeader(PhotologConfig, section_header_click_handler);
+        Templates.createSectionHeaderEvent(section_header, PhotologConfig.CaptionId);
         el.appendChild(section_header);
 
         const post_click_handler = this.getPostClickHandler();
-        const items = this.generateSectionItems(data, section_meta_data, post_click_handler);
+        const items = this.generateSectionItems(data, PhotologConfig, post_click_handler);
         el.appendChild(items);
     }
 
     /* Section Header */
     generateSectionHeader(config, onSectionHeaderClick) {
         const section_header = Templates.createSectionHeader(
-            config.captionImgId, 
-            config.captionId,
-            config.className, 
-            config.sectionHeaderIcon, 
-            config.captionText, 
-            config.sectionHeaderIconAlt
+            config.CaptionImgId, 
+            config.CaptionId,
+            config.SectionHeaderClassName, 
+            config.SectionHeaderIcon, 
+            config.CaptionText, 
+            'Photolog Icon'
         );
 
         this.generateSectionHeaderEvent(section_header, config, onSectionHeaderClick);
@@ -89,10 +86,10 @@ export class PhotologSection {
     generateSectionItems(data, config, onTeaserClick) {
         const element = document.createElement('div');
 
-        if(document.getElementById('photolog').querySelector('.' + config.teaserListClassName)) {
+        if(document.getElementById('photolog').querySelector('.' + config.LatestPostClassName)) {
             element.className = 'photolog-viewer-menu';
         } else {
-            element.className = config.teaserListClassName;
+            element.className = config.LatestPostClassName;
         }
 
         const frag = document.createDocumentFragment();
@@ -115,10 +112,10 @@ export class PhotologSection {
 
     createSectionItem(type, key, value, onTeaserClick) {
         const thumbnail = SiteLibrary.createImgElement(
-            siteMeta.photolog.thumbnailClassName,
+            PhotologConfig.ThumbnailClassName,
             null,
             this._BASE_PATH + "thumbnails/" + value.thumbnails,
-            siteMeta.photolog.thumbnailImgAlt
+            'photolog-thumbnail-image'
         );
 
         let teaser_description;
@@ -134,10 +131,9 @@ export class PhotologSection {
             teaser_description
         );
         
-        teaser.className = siteMeta.photolog.teaserClassName;
+        teaser.className = PhotologConfig.TeaserClassName;
         
-        const section_config = siteMeta.selectSectionConfig('photolog');
-        this.generateTeaserEvent(teaser, type, section_config.typeName, key, value, onTeaserClick);
+        this.generateTeaserEvent(teaser, type, PhotologConfig.SectionTypeName, key, value, onTeaserClick);
         
         return teaser;
     }

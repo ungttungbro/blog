@@ -1,8 +1,8 @@
 'use strict';
 
-import { siteMeta } from "../../modules/site/siteMeta.js";
 import { SiteLibrary } from "../../modules/common/SiteLibrary.js";
 import { Templates } from "../../modules/site/Templates.js";
+import { LifelogConfig } from "./LifelogConfig.js";
 
 export class LifelogSection {
     constructor() {
@@ -48,28 +48,25 @@ export class LifelogSection {
         }
     }
 
-    createSection(el, data) {        
-        const section_meta_data = siteMeta.selectSectionConfig(this._SECTION_NAME);
-        if(!section_meta_data) return;
-
+    createSection(el, data) {
         const section_header_click_handler = this.getSectionHeaderClickHandler();
-        const section_header = this.generateSectionHeader(section_meta_data, section_header_click_handler);
-        Templates.createSectionHeaderEvent(section_header, section_meta_data.captionId);
+        const section_header = this.generateSectionHeader(LifelogConfig, section_header_click_handler);
+        Templates.createSectionHeaderEvent(section_header, LifelogConfig.CaptionId);
         el.appendChild(section_header);
 
         const post_click_handler = this.getPostClickHandler();
-        const items = this.generateSectionItems(data, section_meta_data, post_click_handler);
+        const items = this.generateSectionItems(data, LifelogConfig, post_click_handler);
         el.appendChild(items);
     }
 
     generateSectionHeader(config, onSectionHeaderClick) {
         const section_header = Templates.createSectionHeader(
-            config.captionImgId, 
-            config.captionId,
-            config.className, 
-            config.sectionHeaderIcon, 
-            config.captionText, 
-            config.sectionHeaderIconAlt
+            config.CaptionImgId, 
+            config.CaptionId,
+            config.SectionHeaderClassName, 
+            config.SectionHeaderIcon, 
+            config.CaptionText, 
+            'lifelog Section Header Icon'
         );
 
         this.generateSectionHeaderEvent(section_header, config, onSectionHeaderClick);
@@ -87,10 +84,10 @@ export class LifelogSection {
     generateSectionItems(data, config, onTeaserClick) {
         const element = document.createElement('div');
 
-        if(document.getElementById('lifelog').querySelector('.' + config.latestPostClassName)) {
+        if(document.getElementById('lifelog').querySelector('.' + config.LatestPostClassName)) {
             element.className = 'lifelog-viewer-menu';
         } else {
-            element.className = config.latestPostClassName;
+            element.className = config.LatestPostClassName;
         }
 
         const frag = document.createDocumentFragment();
@@ -133,9 +130,7 @@ export class LifelogSection {
         teaser.href = '#';
         teaser.appendChild(element);
 
-        const section_config = siteMeta.selectSectionConfig('lifelog');
-
-        this.generatePostEvent(teaser, type, section_config.blogTypeName, key, value, onTeaserClick);
+        this.generatePostEvent(teaser, type, LifelogConfig.SectionTypeName, key, value, onTeaserClick);
 
         return teaser;
     }

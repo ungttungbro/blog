@@ -1,9 +1,9 @@
 'use strict';
 
 import { COMMON } from "../../modules/common/Constants.js";
-import { siteMeta } from "../../modules/site/siteMeta.js";
 import { SiteLibrary } from "../../modules/common/SiteLibrary.js";
 import { Templates } from "../../modules/site/Templates.js";
+import { ArchiveConfig } from "./ArchiveConfig.js";
 
 export class ArchiveSection {
     constructor() {
@@ -41,26 +41,23 @@ export class ArchiveSection {
         }
     }
 
-    createSection(el, data) {        
-        const section_meta_data = siteMeta.selectSectionConfig(this._SECTION_NAME);
-        if(!section_meta_data) return;
-
-        const section_header = this.generateSectionHeader(section_meta_data);
-        Templates.createSectionHeaderEvent(section_header, section_meta_data.captionId);
+    createSection(el, data) {
+        const section_header = this.generateSectionHeader(ArchiveConfig);
+        Templates.createSectionHeaderEvent(section_header, ArchiveConfig.CaptionId);
         el.appendChild(section_header);
 
-        const items = this.generateSectionItems('contents', data, section_meta_data);
+        const items = this.generateSectionItems('contents', data, ArchiveConfig);
         el.appendChild(items);
     }
 
     generateSectionHeader(config) {
         const section_header = Templates.createSectionHeader(
-            config.captionImgId, 
-            config.captionId,
-            config.className, 
-            config.sectionHeaderIcon, 
-            config.captionText, 
-            config.sectionHeaderIconAlt
+            config.CaptionImgId, 
+            config.CaptionId,
+            config.SectionHeaderClassName, 
+            config.SectionHeaderIcon, 
+            config.CaptionText, 
+            'archive Section Header Icon'
         );
 
         this.generateSectionHeaderEvent(section_header, config);        
@@ -77,17 +74,17 @@ export class ArchiveSection {
 
     async onSectionHeaderClick(config) {
         Templates.openPost(
-            config.listViewerId,
-            config.blogTypeName,
-            config.sectionHeaderIcon,
-            config.sectionListName,
+            config.ListViewerId,
+            config.SectionTypeName,
+            config.SectionHeaderIcon,
+            config.CaptionText,
             'portrait', 0, 0, 0.8, 1.15,
             this.generateSectionItems('header', await this.getOriginalDTO(), config),
             null,
             COMMON.COPYRIGHT
         );
 
-        const element = document.getElementById(config.listViewerId);
+        const element = document.getElementById(config.ListViewerId);
         element.querySelector('#viewer-maximize-button').style.display = 'none';
     }
 
@@ -97,9 +94,9 @@ export class ArchiveSection {
         const element = document.createElement('div');
 
         if (type === 'contents') {
-            element.className = config.latestPostClassName;
+            element.className = config.LatestPostClassName;
         } else {
-            element.className = config.postIndexClassName;
+            element.className = config.PostIndexClassName;
         }
 
         let index = 0;
@@ -122,13 +119,6 @@ export class ArchiveSection {
         const element = document.createElement('div');
         element.className = 'teaser-figure';
 
-        /*const meta_el = document.createElement('div');
-        meta_el.className = 'meta';
-        meta_el.innerHTML = Templates.symbol(value.type) + value.tags.map(tag => '#' + tag).join(" · ");
-        meta_el.innerHTML += '<br>';
-
-        element.appendChild(meta_el);*/
-
         const title_el = document.createElement('div');
         title_el.className = 'title';
         title_el.textContent = value.title;
@@ -139,9 +129,7 @@ export class ArchiveSection {
         teaser.href = '#';
         teaser.appendChild(element);
 
-        const section_config = siteMeta.selectSectionConfig('archive');
-
-        this.generatePostEvent(teaser, key, value, section_config);
+        this.generatePostEvent(teaser, key, value, ArchiveConfig);
 
         return teaser;
     }
@@ -159,7 +147,7 @@ export class ArchiveSection {
         element.addEventListener('click', e => {
             e.preventDefault();
             this.presentPost(
-                config.blogTypeName, 
+                config.SectionTypeName, 
                 key,
                 value
             );
@@ -168,7 +156,6 @@ export class ArchiveSection {
 
     async presentPost(section_name, key, value) {
         const data = await SiteLibrary.loadText(this._BASE_PATH + key + '/' + value.contentUrl);
-        const config = siteMeta.selectSectionConfig(section_name);
         const archive_item_caption_el = this.createHeaderCaption(value);
 
         const frag = document.createDocumentFragment();
@@ -181,7 +168,7 @@ export class ArchiveSection {
         Templates.openPost(
             value.id,
             section_name,                 
-            config.sectionHeaderIcon,
+            ArchiveConfig.SectionHeaderIcon,
             value.title,
             value.orientation, 1.7, 1.4, 0, 0,
             null, 

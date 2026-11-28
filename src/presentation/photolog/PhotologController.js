@@ -63,10 +63,10 @@ export class PhotologController {
         }
 
         Templates.openPost(
-            config.photologListViewerId,
-            config.typeName,
-            config.sectionHeaderIcon,
-            config.photologSectionListName,
+            config.ListViewerId,
+            config.SectionTypeName,
+            config.SectionHeaderIcon,
+            config.CaptionText,
             'landscape', 1.4, 0.7, 0, 0,
             items,
             null,

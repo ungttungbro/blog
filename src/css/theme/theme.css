@@ -216,8 +216,6 @@ footer {
 #photolog .teaser-figure:hover { background-color: var(--section-box-background-hover-color); }
 #photolog .teaser-figure:hover .figure-title { color: var(--font-color-anchor-color-A);}
 #photolog .figure-content { color: var(--font-color-description); }
-/*#photolog .photolog-thumbnail { filter: var(--photolog-thumbnail-filter); }
-#photolog .teaser-figure:hover .photolog-thumbnail { filter: var(--photolog-thumbnail-hover-filter); }*/
 
 #lifelog .teaser-figure:hover .title,
 #archive .teaser-figure:hover{ 
@@ -277,7 +275,6 @@ footer {
 }
 
 #taskbar .task-group-items { 
-    /*background-color: var(--taskbar-task-item-group-background-color);*/
     background: var(--background-A);
     backdrop-filter: var(--backdrop-filter-A);
 }
@@ -337,8 +334,6 @@ main #shade-panel {
 
     background: var(--shade-panel-background);
 
-    /*-webkit-backdrop-filter: blur(5px);
-    backdrop-filter: blur(5px);*/
     z-index: 99999;
 }
 
@@ -560,7 +555,7 @@ main #shade-panel {
 }
 
 #archive-post-list-all-viewer,
-#blog-post-list-all-viewer,
+#writings-post-list-all-viewer,
 #photolog-post-list-all-viewer,
 #lifelog-post-list-all-viewer {
     overflow: hidden;
@@ -568,7 +563,7 @@ main #shade-panel {
 
 #archive-post-list-all-viewer #content-area .header-panel .archive-header-panel hr,
 #reflection-post-list-all-viewer #content-area .header-panel .reflection-header-panel hr,
-#blog-post-list-all-viewer #content-area .header-panel .writings-header-panel hr,
+#writings-post-list-all-viewer #content-area .header-panel .writings-header-panel hr,
 #photolog-post-list-all-viewer #content-area .header-panel .photolog-header-panel hr,
 #lifelog-post-list-all-viewer #content-area .header-panel .lifelog-header-panel hr {
     border: var(--viewer-hr-C);
@@ -576,7 +571,7 @@ main #shade-panel {
 
 #archive-post-list-all-viewer #content-area .header-panel .archive-header-panel .blog-post hr,
 #reflection-post-list-all-viewer #content-area .header-panel .reflection-header-panel .blog-post hr,
-#blog-post-list-all-viewer #content-area .header-panel .writings-header-panel .blog-post hr,
+#writings-post-list-all-viewer #content-area .header-panel .writings-header-panel .blog-post hr,
 #photolog-post-list-all-viewer #content-area .header-panel .photolog-header-panel .blog-post hr,
 #lifelog-post-list-all-viewer #content-area .header-panel .lifelog-header-panel .blog-post hr {
     width: 100%;
@@ -593,7 +588,7 @@ main #shade-panel {
 #photolog-post-list-all-viewer .teaser-figure:hover .figure-title { color: var(--font-color-anchor-color-A); }
 #photolog-post-list-all-viewer .teaser-figure:hover .figure-content { color: var(--font-color-anchor-color-B); }
 
-#blog-post-list-all-viewer .writings-viewer-menu,
+#writings-post-list-all-viewer .writings-viewer-menu,
 #reflection-post-list-all-viewer .reflection-viewer-menu,
 #photolog-post-list-all-viewer .photolog-viewer-menu,
 #lifelog-post-list-all-viewer .lifelog-viewer-menu {
@@ -603,12 +598,11 @@ main #shade-panel {
 #photolog-post-list-all-viewer .photolog-viewer-menu .title { border: var(--font-color); }
 #photolog-post-list-all-viewer .photolog-viewer-menu .photolog-thumbnail { 
     border: var(--border-color-A);
-    /*filter: var(--photolog-thumbnail-filter);*/
 }
 
 #archive-post-list-all-viewer .teaser-figure:hover,
 #reflection-post-list-all-viewer .reflection-viewer-menu .teaser-figure:hover,
-#blog-post-list-all-viewer .writings-viewer-menu .teaser-figure:hover,
+#writings-post-list-all-viewer .writings-viewer-menu .teaser-figure:hover,
 #photolog-post-list-all-viewer .photolog-viewer-menu .teaser-figure:hover,
 #lifelog-post-list-all-viewer .lifelog-viewer-menu .teaser-figure:hover {
     background-color: var(--div-hover-color-A); 
@@ -631,7 +625,7 @@ main #shade-panel {
 #archive,
 #about,
 #links,
-#blog-post-list-all-viewer,
+#writings-post-list-all-viewer,
 #photolog-post-list-all-viewer,
 #lifelog-post-list-all-viewer,
 #reflection-post-list-all-viewer,
@@ -654,7 +648,7 @@ main #shade-panel {
     #archive:hover,
     #about:hover,
     #links:hover,
-    #blog-post-list-all-viewer:hover,
+    #writings-post-list-all-viewer:hover,
     #photolog-post-list-all-viewer:hover,
     #lifelog-post-list-all-viewer:hover,
     #reflection-post-list-all-viewer:hover,
@@ -678,7 +672,7 @@ main #shade-panel {
     #archive,
     #about,
     #links,
-    #blog-post-list-all-viewer,
+    #writings-post-list-all-viewer,
     #photolog-post-list-all-viewer,
     #lifelog-post-list-all-viewer,
     #reflection-post-list-all-viewer,

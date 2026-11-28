@@ -1,8 +1,8 @@
 'use strict';
 
-import { siteMeta } from "../../modules/site/siteMeta.js";
 import { SiteLibrary } from "../../modules/common/SiteLibrary.js";
 import { Templates } from "../../modules/site/Templates.js";
+import { WritingsConfig } from "./WritingsConfig.js";
 
 export class WritingsSection {
     constructor() {
@@ -48,28 +48,25 @@ export class WritingsSection {
         }
     }
 
-    createSection(el, data) {        
-        const section_meta_data = siteMeta.selectSectionConfig(this._SECTION_NAME);
-        if(!section_meta_data) return;
-
+    createSection(el, data) {
         const section_header_click_handler = this.getSectionHeaderClickHandler();
-        const section_header = this.generateSectionHeader(section_meta_data, section_header_click_handler);
-        Templates.createSectionHeaderEvent(section_header, section_meta_data.captionId);
+        const section_header = this.generateSectionHeader(WritingsConfig, section_header_click_handler);
+        Templates.createSectionHeaderEvent(section_header, WritingsConfig.CaptionId);
         el.appendChild(section_header);
 
         const post_click_handler = this.getPostClickHandler();
-        const items = this.generateCurationItems(data, section_meta_data, post_click_handler);
+        const items = this.generateCurationItems(data, WritingsConfig, post_click_handler);
         el.appendChild(items);
     }
 
     generateSectionHeader(config, onSectionHeaderClick) {
         const section_header = Templates.createSectionHeader(
-            config.captionImgId, 
-            config.captionId,
-            config.className, 
-            config.sectionHeaderIcon, 
-            config.captionText, 
-            config.sectionHeaderIconAlt
+            config.CaptionImgId, 
+            config.CaptionId,
+            config.SectionHeaderClassName, 
+            config.SectionHeaderIcon, 
+            config.CaptionText,
+            'writings Section Header Icon'
         );
 
         this.generateSectionHeaderEvent(section_header, config, onSectionHeaderClick);
@@ -86,7 +83,7 @@ export class WritingsSection {
 
     generateCurationItems(data, config, onTeaserClick) {
         const element = document.createElement('div');
-        element.className = config.latestPostClassName;
+        element.className = config.LatestPostClassName;
 
         const writings_main_teaser_el = document.createElement('div');
         writings_main_teaser_el.className = 'curation-teaser-panel';
@@ -132,10 +129,10 @@ export class WritingsSection {
     generateSectionItems(type, data, config, onTeaserClick) {
         const element = document.createElement('div');
 
-        if(document.getElementById('writings').querySelector('.' + config.latestPostClassName)) {
+        if(document.getElementById('writings').querySelector('.' + config.LatestPostClassName)) {
             element.className = 'writings-viewer-menu';
         } else {
-            element.className = config.latestPostClassName;
+            element.className = config.LatestPostClassName;
         }
 
         const frag = document.createDocumentFragment();
@@ -183,8 +180,7 @@ export class WritingsSection {
         teaser.href = '#';
         teaser.appendChild(element);
 
-        const section_config = siteMeta.selectSectionConfig('writings');
-        this.generatePostEvent(teaser, type, key, value, section_config, onTeaserClick);
+        this.generatePostEvent(teaser, type, key, value, WritingsConfig, onTeaserClick);
 
         return teaser;
     }
@@ -263,7 +259,6 @@ export class WritingsSection {
 
     /**DeepLink용 */
     presentPost(section_name, key, value, onTeaserClick) {
-        const config = siteMeta.selectSectionConfig(section_name);
-        onTeaserClick('curation-post', key, value, config);
+        onTeaserClick('curation-post', key, value, WritingsConfig);
     }
 }

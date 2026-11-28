@@ -126,11 +126,11 @@
     color: var(--base-anchor-hover-color-B);
 }
 
-#blog-post-list-all-viewer #content-area {
+#writings-post-list-all-viewer #content-area {
     overflow: hidden;
 }
 
-#blog-post-list-all-viewer #content-area .header-panel {
+#writings-post-list-all-viewer #content-area .header-panel {
     /*display: flex;*/
     width: 100%;
     height: 100%;
@@ -138,7 +138,7 @@
     overflow: hidden;
 }
 
-#blog-post-list-all-viewer 
+#writings-post-list-all-viewer 
 #content-area .header-panel .writings-header-panel  {
     display: flex;
     width: 100%;
@@ -148,8 +148,8 @@
     overflow: hidden;
 }
 
-#blog-post-list-all-viewer #content-area .content-panel,
-#blog-post-list-all-viewer #content-area .writings-content-panel {
+#writings-post-list-all-viewer #content-area .content-panel,
+#writings-post-list-all-viewer #content-area .writings-content-panel {
     height: 0;
     padding: 0;
     margin: 0;
@@ -157,7 +157,7 @@
     display: none;
 }
 
-#blog-post-list-all-viewer 
+#writings-post-list-all-viewer 
 #content-area .header-panel .writings-header-panel hr {
     border: 1px solid rgba(0, 0, 0, 0.075);
     width: 80%;
@@ -165,7 +165,7 @@
     margin-bottom: 0;
 }
 
-#blog-post-list-all-viewer 
+#writings-post-list-all-viewer 
 .writings-viewer-menu {
     width: 20rem;
 
@@ -179,7 +179,7 @@
     line-height: 1.6;
 }
 
-#blog-post-list-all-viewer 
+#writings-post-list-all-viewer 
 .writings-viewer-menu 
 .teaser-figure {
     display: flex;
@@ -188,13 +188,13 @@
     padding: 0.5rem;
 }
 
-#blog-post-list-all-viewer 
+#writings-post-list-all-viewer 
 .writings-viewer-menu 
 .teaser-figure:hover {
     background-color: #cccccc;
 }
 
-#blog-post-list-all-viewer
+#writings-post-list-all-viewer
 .writings-viewer-menu
 .title {
     font-size: 0.95rem;
@@ -207,7 +207,7 @@
     overflow: hidden;
 }
 
-#blog-post-list-all-viewer
+#writings-post-list-all-viewer
 .writings-viewer-menu
 .meta {
     font-size: 0.9rem;
@@ -220,7 +220,7 @@
     overflow: hidden;
 }
 
-#blog-post-list-all-viewer 
+#writings-post-list-all-viewer 
 .writings-viewer-menu 
 .summary {
     width: 100%;
@@ -238,7 +238,7 @@
     display: none;
 }
 
-#blog-post-list-all-viewer
+#writings-post-list-all-viewer
 #content-area 
 .writings-viewer-item-detail {
     width: 100%;
@@ -249,7 +249,7 @@
     gap: 0;
 }
 
-#blog-post-list-all-viewer
+#writings-post-list-all-viewer
 #content-area 
 .writings-viewer-item-detail 
 .writings-welcome {
@@ -262,15 +262,15 @@
     align-items: center;
 }
 
-#blog-post-list-all-viewer
+#writings-post-list-all-viewer
 #content-area 
 .writings-viewer-item-detail 
-.blog-post {
+.writings-post {
     padding: 1.5rem;
     text-align: justify;
 }
 
-#blog-post-list-all-viewer .footer-panel {
+#writings-post-list-all-viewer .footer-panel {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -278,9 +278,9 @@
 }
 
 
-#blog-post-list-all-viewer .writings-header-panel,
-#blog-post-list-all-viewer .writings-content-panel,
-#blog-post-list-all-viewer .writings-footer-panel  {
+#writings-post-list-all-viewer .writings-header-panel,
+#writings-post-list-all-viewer .writings-content-panel,
+#writings-post-list-all-viewer .writings-footer-panel  {
     scroll-snap-align: unset;
     scroll-snap-stop: unset;
     scroll-margin-top: unset;

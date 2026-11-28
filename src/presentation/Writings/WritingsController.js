@@ -4,6 +4,7 @@ import { SiteLibrary } from "../../modules/common/SiteLibrary.js";
 import { Templates } from "../../modules/site/Templates.js";
 import { COMMON } from "../../modules/common/Constants.js";
 import { taskbar } from "../../modules/taskbar/TaskBar.js";
+import { WritingsConfig } from "./WritingsConfig.js";
 
 export class WritingsController {
     constructor(MainService, BlogService, View) {
@@ -56,7 +57,7 @@ export class WritingsController {
             );
         } else {
             items = this.section_view.generateSectionItems(
-                config.blogTypeName,
+                config.SectionTypeName,
                 data, 
                 config, 
                 this.section_view.getPostClickHandler()
@@ -64,10 +65,10 @@ export class WritingsController {
         }
 
         Templates.openPost(
-            config.listViewerId,
-            config.blogTypeName,
-            config.sectionHeaderIcon,
-            config.sectionListName,
+            config.ListViewerId,
+            config.SectionTypeName,
+            config.SectionHeaderIcon,
+            config.CaptionText,
             'landscape', 1.3, 0.8, 0, 0,
             items,
             null,
@@ -94,7 +95,7 @@ export class WritingsController {
         frag.appendChild(header_caption_el);
         frag.appendChild(content_frag);
         
-        const writings_viewer_item_detail_el = document.getElementById('blog-post-list-all-viewer')
+        const writings_viewer_item_detail_el = document.getElementById(WritingsConfig.ListViewerId)
             ?.querySelector('.writings-viewer-item-detail');
 
         if(writings_viewer_item_detail_el && type!=='curation-post') {
@@ -103,8 +104,8 @@ export class WritingsController {
         } else {
             Templates.openPost(
                 value.id,
-                config.blogTypeName,
-                config.sectionHeaderIcon,
+                config.SectionTypeName,
+                config.SectionHeaderIcon,
                 value.title,
                 value.orientation, 1.1, 0.8, 0, 0,
                 null, 
@@ -113,14 +114,14 @@ export class WritingsController {
             );
 
             const viewer_el = document.getElementById(value.id);
-            viewer_el.className = config.blogTypeName + '-' + 'curation' + '-' + 'viewer';
+            viewer_el.className = config.SectionTypeName + '-' + 'curation' + '-' + 'viewer';
 
             SiteLibrary.syncElementHeight(viewer_el.querySelector('.content-panel'), header_caption_el);
         }        
     }
 
     createWritingsItemDetail(type) {
-        let writings_viewer_item = document.getElementById('blog-post-list-all-viewer')
+        let writings_viewer_item = document.getElementById(WritingsConfig.ListViewerId)
                             ?.querySelector('.writings-viewer-item-detail');
 
         if(writings_viewer_item && type!=='curation-post') {

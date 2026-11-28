@@ -1,8 +1,8 @@
 'use strict';
 
-import { siteMeta } from "../../modules/site/siteMeta.js";
 import { SiteLibrary } from "../../modules/common/SiteLibrary.js";
 import { Templates } from "../../modules/site/Templates.js";
+import { ReflectionConfig } from "./ReflectionConfig.js";
 
 export class ReflectionSection {
     constructor() {
@@ -49,27 +49,24 @@ export class ReflectionSection {
     }
 
     createSection(el, data) {
-        const section_meta_data = siteMeta.selectSectionConfig(this._SECTION_NAME);
-        if(!section_meta_data) return;
-
         const section_header_click_handler = this.getSectionHeaderClickHandler();
-        const section_header = this.generateSectionHeader(section_meta_data, section_header_click_handler);
-        Templates.createSectionHeaderEvent(section_header, section_meta_data.captionId);
+        const section_header = this.generateSectionHeader(ReflectionConfig, section_header_click_handler);
+        Templates.createSectionHeaderEvent(section_header, ReflectionConfig.CaptionId);
         el.appendChild(section_header);
 
         const post_click_handler = this.getPostClickHandler();
-        const items = this.generateSectionItems(data, section_meta_data, post_click_handler);
+        const items = this.generateSectionItems(data, ReflectionConfig, post_click_handler);
         el.appendChild(items);
     }
 
     generateSectionHeader(config, onSectionHeaderClick) {
         const section_header = Templates.createSectionHeader(
-            config.captionImgId,
-            config.captionId,
-            config.className, 
-            config.sectionHeaderIcon, 
-            config.captionText, 
-            config.sectionHeaderIconAlt
+            config.CaptionImgId, 
+            config.CaptionId,
+            config.SectionHeaderClassName, 
+            config.SectionHeaderIcon, 
+            config.CaptionText,
+            'reflection Section Header Icon'
         );
 
         this.generateSectionHeaderEvent(section_header, config, onSectionHeaderClick);
@@ -87,10 +84,10 @@ export class ReflectionSection {
     generateSectionItems(data, config, onTeaserClick) {
         const element = document.createElement('div');
 
-        if(document.getElementById('reflection').querySelector('.' + config.latestPostClassName)) {
+        if(document.getElementById('reflection').querySelector('.' + config.LatestPostClassName)) {
             element.className = 'reflection-viewer-menu';
         } else {
-            element.className = config.latestPostClassName;
+            element.className = config.LatestPostClassName;
         }
 
         const frag = document.createDocumentFragment();
@@ -142,8 +139,7 @@ export class ReflectionSection {
         teaser.href = '#';
         teaser.appendChild(element);
 
-        const section_config = siteMeta.selectSectionConfig('reflection');
-        this.generatePostEvent(teaser, type, section_config, key, value, onTeaserClick);       
+        this.generatePostEvent(teaser, type, ReflectionConfig, key, value, onTeaserClick);       
 
         return teaser;
     }
@@ -217,7 +213,6 @@ export class ReflectionSection {
 
     /**DeepLink용 */
     presentPost(section_name, key, value, onTeaserClick) {
-        const config = siteMeta.selectSectionConfig(section_name);
-        onTeaserClick('curation-post', key, value, config);
+        onTeaserClick('curation-post', key, value, ReflectionConfig);
     }
 }

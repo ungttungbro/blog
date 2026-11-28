@@ -1,8 +1,7 @@
 'use strict';
 
-import { ELEMENT_TYPE } from "../../modules/common/Constants.js";
-import { siteMeta } from "../../modules/site/siteMeta.js";
 import { Templates } from "../../modules/site/Templates.js";
+import { LinksConfig } from "./LinksConfig.js";
 
 export class LinksSection {
     constructor(links_service) {
@@ -25,12 +24,12 @@ export class LinksSection {
 
     renderLinks() {
         const links_section_header = Templates.createSectionHeader(
-            siteMeta.links.captionImgId,
-            siteMeta.links.captionId,
-            siteMeta.links.className,
-            siteMeta.links.sectionHeaderIcon,
-            siteMeta.links.text,
-            siteMeta.links.sectionHeaderIconAlt
+            LinksConfig.CaptionImgId,
+            LinksConfig.CaptionId,
+            LinksConfig.SectionHeaderClassName,
+            LinksConfig.SectionHeaderIcon,
+            LinksConfig.CaptionText,
+            'links Title Icon'
         );
 
         this.linksSectionElement.appendChild(links_section_header);
@@ -40,8 +39,8 @@ export class LinksSection {
     }
 
     renderLinksList() {
-        const links_list = document.createElement(ELEMENT_TYPE.DIV);
-        links_list.id = siteMeta.links.linkListId;
+        const links_list = document.createElement('div');
+        links_list.id = LinksConfig.ListId;
 
         const oldMyWeb = this.generateLinksItem(
             this.linksService.linksData.oldMyWeb,
@@ -62,10 +61,10 @@ export class LinksSection {
     generateLinksItem(links_view_data, links_name) {
         const frag = document.createDocumentFragment();
 
-        const element = document.createElement(ELEMENT_TYPE.DIV);
-        element.className = siteMeta.links.linkItemListClassName;
+        const element = document.createElement('div');
+        element.className = LinksConfig.ItemListClassName;
 
-        const caption = document.createElement(ELEMENT_TYPE.DIV);
+        const caption = document.createElement('div');
         caption.textContent = links_name;
         frag.appendChild(caption);
 

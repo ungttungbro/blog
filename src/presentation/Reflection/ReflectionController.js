@@ -63,10 +63,10 @@ export class ReflectionController {
         }
 
         Templates.openPost(
-            config.listViewerId,
-            config.blogTypeName,
-            config.sectionHeaderIcon,
-            config.sectionListName,
+            config.ListViewerId,
+            config.SectionTypeName,
+            config.SectionHeaderIcon,
+            config.CaptionText,
             'landscape', 1.8, 1.2, 0, 0,
             items,
             null,
@@ -102,8 +102,8 @@ export class ReflectionController {
         } else {
             Templates.openPost(
                 value.id,
-                config.blogTypeName,
-                config.sectionHeaderIcon,
+                config.SectionTypeName,
+                config.SectionHeaderIcon,
                 value.title,
                 value.orientation, 1.6, 1.3, 0, 0,
                 null, 
@@ -112,7 +112,7 @@ export class ReflectionController {
             );
 
             const viewer_el = document.getElementById(value.id);
-            viewer_el.className = config.blogTypeName + '-' + 'curation' + '-' + 'viewer';
+            viewer_el.className = config.SectionTypeName + '-' + 'curation' + '-' + 'viewer';
 
             SiteLibrary.syncElementHeight(viewer_el.querySelector('.content-panel'), header_caption_el);
         }

@@ -1,6 +1,6 @@
 'use strict';
 
-import { siteMeta } from "../../modules/site/siteMeta.js";
+import { AboutConfig } from "./AboutConfig.js";
 import { SiteLibrary } from "../../modules/common/SiteLibrary.js";
 
 export class AboutSection {
@@ -10,8 +10,7 @@ export class AboutSection {
   }
 
   async initialize() {
-    const section_id = 'about';
-    this.aboutSectionElement = document.getElementById(section_id);
+    this.aboutSectionElement = document.getElementById(AboutConfig.sectionId);
     this.aboutPhotoElement = null;
   }
 
@@ -28,7 +27,7 @@ export class AboutSection {
     this.aboutPhotoElement = SiteLibrary.addChildElement(
       'div', 
       this.aboutSectionElement, 
-      siteMeta.about.photoZoneId
+      AboutConfig.photoZoneId
     );
 
     const photo_element = this.createPhotoElement();
@@ -39,10 +38,10 @@ export class AboutSection {
   createPhotoElement() {
     const photo_path = this.aboutService.aboutData.photos.get('featured_photo_path');    
     const element = SiteLibrary.createImgElement(
-      siteMeta.about.photoClassName,
+      AboutConfig.photoClassName,
       '', 
       photo_path, 
-      siteMeta.about.photoImgAlt
+      'about photo image'
     );
 
     return element;
@@ -52,7 +51,7 @@ export class AboutSection {
     const profile_box = SiteLibrary.addChildElement(
       'div',
       this.aboutSectionElement,
-      siteMeta.about.profileBoxId
+      AboutConfig.profileBoxId
     );
 
     const specs = this.createSpecsElement();
@@ -69,7 +68,7 @@ export class AboutSection {
 
   createSpecsElement() {
     const specs_element = document.createElement('div');
-    specs_element.id = siteMeta.about.specsId;
+    specs_element.id = AboutConfig.specsId;
 
     const data = this.aboutService.aboutData.specs;
     for (const [, value] of data) {
@@ -83,7 +82,7 @@ export class AboutSection {
 
   createContactsElement() {
     const contacts_element = document.createElement('div');
-    contacts_element.id = siteMeta.about.contactsId;
+    contacts_element.id = AboutConfig.contactsId;
 
     const data = this.aboutService.aboutData.contacts;
     for (const [key, value] of data) {
@@ -117,15 +116,15 @@ export class AboutSection {
     const frag = document.createDocumentFragment();
 
     const thumbnail_element = document.createElement('div');
-    thumbnail_element.id = siteMeta.about.thumbnailsId;
+    thumbnail_element.id = AboutConfig.thumbnailsId;
     
     const data = this.aboutService.aboutData.photos.get('photos_data');
     for (const path of data) {
       const thumbnail_img = SiteLibrary.createImgElement(
-        siteMeta.about.thumbnailClassName,
-        siteMeta.about.thumbnailsId + '_' + path, 
+        AboutConfig.thumbnailClassName,
+        AboutConfig.thumbnailsId + '_' + path, 
         path, 
-        siteMeta.about.thumbnailImgAlt
+        'profile thumbnail image'
       );
       
       this.generateThumbnailEvent(thumbnail_img, path);
@@ -146,10 +145,10 @@ export class AboutSection {
     this.aboutPhotoElement.innerHTML = '';
 
     const photo = SiteLibrary.createImgElement(
-      siteMeta.about.photoClassName, 
+      AboutConfig.photoClassName, 
       '', 
       src,
-      siteMeta.about.photoImgAlt
+      'about photo image'
     );
 
     photo.style.setProperty(
