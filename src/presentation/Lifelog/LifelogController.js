@@ -6,9 +6,9 @@ import { COMMON } from "../../modules/common/Constants.js";
 import { taskbar } from "../../modules/taskbar/TaskBar.js";
 
 export class LifelogController {
-    constructor(MainService, BlogService, View) {
-        this.curation_service = MainService;
-        this.original_service = BlogService;;
+    constructor(CurationService, BlogService, View) {
+        this.curation_service = CurationService;
+        this.original_service = BlogService;
         this.section_view = View;
 
         this._BASE_PATH = "/assets/data/blog/lifelog/";
