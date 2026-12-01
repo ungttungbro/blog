@@ -25,10 +25,6 @@ export class LifelogController {
      * 섹션 블록은 큐레이션 data를 활용하므로 curation_service를 활용한다.
      */
     async displaySection() {
-        const CurationDTO = await this.curation_service.getLifelog();
-        
-        this.section_view.setCurationDTO(CurationDTO);
-
         this.section_view.setSectionHeaderClickHandler(
             (config) => 
                 this.presentSectionHeaderContent(config)
@@ -39,7 +35,8 @@ export class LifelogController {
                 this.presentOpenPost(type, section_name, key, value)
         );
 
-        this.section_view.show();
+        const CurationDTO = await this.curation_service.getLifelog();
+        this.section_view.show(CurationDTO);
     }
 
      /**

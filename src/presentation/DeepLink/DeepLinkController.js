@@ -52,6 +52,8 @@ export class DeepLinkController {
     showContent(element, section_name, key, value) {
         if (section_name === 'archive') {
             element.presentPost(section_name, key, value);
+        } else if (section_name === 'writings' || section_name === 'reflection') {
+            element.presentPost(key, value, element.getPostClickHandler());
         } else {
             element.presentPost(section_name, key, value, element.getPostClickHandler());
         }

@@ -7,9 +7,9 @@ import { taskbar } from "../../modules/taskbar/TaskBar.js";
 import { WritingsConfig } from "./WritingsConfig.js";
 
 export class WritingsController {
-    constructor(MainService, BlogService, View) {
-        this.curation_service = MainService;
-        this.original_service = BlogService;;
+    constructor(CurationService, BlogService, View) {
+        this.curation_service = CurationService;
+        this.original_service = BlogService;
         this.section_view = View;
 
         this._BASE_PATH = "/assets/data/blog/writings/";
@@ -24,10 +24,8 @@ export class WritingsController {
      * Writings 섹션 블록을 표현한다.
      * 섹션 블록은 큐레이션 data를 활용하므로 curation_service를 활용한다.
      */
-    async displaySection() {
-        const CurationDTO = await this.curation_service.getWritings();
-        
-        this.section_view.setCurationDTO(CurationDTO);
+    async displaySection() {        
+        //this.section_view.setCurationDTO(CurationDTO);
 
         this.section_view.setSectionHeaderClickHandler(
             (config) => 
@@ -39,7 +37,8 @@ export class WritingsController {
                 this.presentOpenPost(type, key, value, config)
         );
 
-        this.section_view.show();
+        const CurationDTO = await this.curation_service.getWritings();
+        this.section_view.show(CurationDTO);
     }
 
     /**

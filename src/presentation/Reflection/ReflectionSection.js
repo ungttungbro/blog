@@ -14,14 +14,6 @@ export class ReflectionSection {
 
     async initialize() { }
 
-    setCurationDTO(data) {
-        this.curation_data = data;
-    }
-
-    getCurationDTO() {
-        return this.curation_data;
-    }
-
     setSectionHeaderClickHandler(handler) {
         this.onSectionHeaderClick = handler;
     }
@@ -38,10 +30,9 @@ export class ReflectionSection {
         return this.onPostClick;
     }
 
-    show() {
+    show(data) {
         try {
             const el = document.getElementById(this._SECTION_NAME);
-            const data = this.getCurationDTO();
             this.createSection(el, data);
         } catch (error) {
             console.log('[ Reflection Section ] : ', error);
@@ -212,7 +203,7 @@ export class ReflectionSection {
     }
 
     /**DeepLink용 */
-    presentPost(section_name, key, value, onTeaserClick) {
+    presentPost(key, value, onTeaserClick) {
         onTeaserClick('curation-post', key, value, ReflectionConfig);
     }
 }

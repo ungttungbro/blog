@@ -14,14 +14,6 @@ export class PhotologSection {
 
     async initialize(){}
 
-    setCurationDTO(data) {
-        this.curation_data = data;
-    }
-
-    getCurationDTO() {
-        return this.curation_data;
-    }
-
     setSectionHeaderClickHandler(handler) {
         this.onSectionHeaderClick = handler;
     }
@@ -38,10 +30,9 @@ export class PhotologSection {
         return this.onPostClick;
     }
 
-    show() {
+    show(data) {
         try {
             const el = document.getElementById(this._SECTION_NAME);
-            const data = this.getCurationDTO();
             this.createSection(el, data);
         } catch (error) {
             console.log('[ Photolog Section ] : ', error);
