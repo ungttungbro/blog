@@ -6,9 +6,9 @@ import { COMMON } from "../../modules/common/Constants.js";
 import { taskbar } from "../../modules/taskbar/TaskBar.js";
 
 export class ReflectionController {
-    constructor(CurationService, BlogService, View) {
+    constructor(CurationService, ReflectionService, View) {
         this.curation_service = CurationService;
-        this.original_service = BlogService;
+        this.reflection_service = ReflectionService;
         this.section_view = View;
 
         this._BASE_PATH = "/assets/data/blog/reflection/";
@@ -43,7 +43,7 @@ export class ReflectionController {
      * Section Header와 연결됨
      */
     async presentSectionHeaderContent(config) {
-        const data = await this.original_service.getReflection();
+        const data = await this.reflection_service.getDtoMap();
 
         let items;
         if (parseInt(taskbar.taskBarElement.dataset.column) > 2) {

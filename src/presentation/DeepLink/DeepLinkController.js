@@ -1,11 +1,14 @@
 'use strict';
 
 import { Templates } from "../../modules/site/Templates.js";
+import { ArchiveService } from "../../service/ArchiveService.js";
+import { WritingsService } from "../../service/WritingsService.js";
+import { LifelogService } from "../../service/LifelogService.js";
+import { ReflectionService } from "../../service/ReflectionService.js";
+import { PhotologService } from "../../service/PhotologService.js";
 
 export class DeepLinkController {
-    constructor(BlogService) {
-        this.original_service = BlogService;
-
+    constructor() {
         this._SECTION_NAME = 'section';
         this._ID = 'id';
         this._ORIENTATION = 'orientation';
@@ -62,7 +65,24 @@ export class DeepLinkController {
     async getContentByParams(params) {
         const section = params.get(this._SECTION_NAME);
         const id = params.get(this._ID);
-        const record = this.original_service.getContentByParams(section, id);
+        const record = await this.getContentByParams(section, id);
+
+        return record;
+    }
+
+    async getContentByParams(section, id) {        
+        let data = null;
+
+        switch(section) {
+            case 'writings' : data = await WritingsService.getDtoMap(); break;
+            case 'lifelog' : data = await LifelogService.getDtoMap(); break;
+            case 'archive' : data = await ArchiveService.getDtoMap(); break;
+            case 'reflection' : data = await ReflectionService.getDtoMap(); break;
+            case 'photolog' : data = await PhotologService.getDtoMap(); break;
+            default : return;
+        }
+
+        const record = data.get(id);
 
         return record;
     }

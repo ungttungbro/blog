@@ -2,12 +2,9 @@
 
 import { SiteLibrary } from "../modules/common/SiteLibrary.js";
 import { MainDAO } from '../dao/MainDAO.js';
-import { BaseService } from "./common/BaseService.js";
 
-export class MainService extends BaseService {
+export class MainService {
     constructor() {
-        super();
-
         this.aboutData = null;
         this.linksData = null;
         this.writings = null;
@@ -33,11 +30,11 @@ export class MainService extends BaseService {
             ] = await Promise.all([
                 this.buildAboutData(),
                 this.buildLinksData(),
-                super.metaData(this.dao.findWritings().entries),
-                super.metaData(this.dao.findReflection().entries),
-                super.metaData(this.dao.findLifelog().entries),
-                super.metaData(this.dao.findArchive().entries),
-                super.metaData(this.dao.findPhotolog().entries)
+                this.metaData(this.dao.findWritings().entries),
+                this.metaData(this.dao.findReflection().entries),
+                this.metaData(this.dao.findLifelog().entries),
+                this.metaData(this.dao.findArchive().entries),
+                this.metaData(this.dao.findPhotolog().entries)
             ]);
         } catch (error) {
             console.log ('Main Service : ', error);
@@ -90,8 +87,8 @@ export class MainService extends BaseService {
 
     buildLinksData() { 
         const Links = {
-            oldMyWeb: super.toSectionMap(this.dao.findOldMyWeb()),
-            thanksTo: super.toSectionMap(this.dao.findThanksTo())
+            oldMyWeb: this.toSectionMap(this.dao.findOldMyWeb()),
+            thanksTo: this.toSectionMap(this.dao.findThanksTo())
         };
 
         return Links;
@@ -115,5 +112,39 @@ export class MainService extends BaseService {
 
     async getPhotolog() {
         return await this.photolog;
+    }
+
+    toSectionMap(data) {
+        const dtoMap = new Map();
+
+        for (const [key, value] of Object.entries(data)) {
+            dtoMap.set(key, value);
+        }
+
+        return dtoMap;
+    }
+
+    async metaData(data) {
+        const dtoMap = new Map();
+
+        for (const [key, value] of Object.entries(data)) {
+            const blog = {
+                date: value.date,
+                id: await SiteLibrary.hashString(key),
+                location: value.location,
+                type: value.type,
+                title: value.title,
+                thumbnails: value.thumbnails,
+                tags: value.tags,
+                description: value.description,
+                contentUrl: value.contentUrl,
+                files: value.files,
+                orientation: value.orientation
+            };
+
+            dtoMap.set(key, blog);
+        }
+
+        return dtoMap;
     }
 }

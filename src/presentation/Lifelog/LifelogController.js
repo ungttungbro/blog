@@ -6,9 +6,9 @@ import { COMMON } from "../../modules/common/Constants.js";
 import { taskbar } from "../../modules/taskbar/TaskBar.js";
 
 export class LifelogController {
-    constructor(CurationService, BlogService, View) {
+    constructor(CurationService, LifelogService, View) {
         this.curation_service = CurationService;
-        this.original_service = BlogService;
+        this.lifelog_service = LifelogService;
         this.section_view = View;
 
         this._BASE_PATH = "/assets/data/blog/lifelog/";
@@ -44,7 +44,7 @@ export class LifelogController {
      * Section Header와 연결됨
      */
     async presentSectionHeaderContent(config) {
-        const data = await this.original_service.getLifelog();
+        const data = await this.lifelog_service.getDtoMap();
 
         let items;
         if (taskbar.taskBarElement.dataset.column > 2) {
@@ -163,7 +163,6 @@ export class LifelogController {
         const resizePhoto = () => {
             requestAnimationFrame(() => {
                 const height = parent_el.clientHeight - offset;
-                console.log(height);
 
                 if (height <= 0 || height === previousHeight) {
                     return;

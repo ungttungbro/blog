@@ -6,9 +6,9 @@ import { COMMON } from "../../modules/common/Constants.js";
 import { taskbar } from "../../modules/taskbar/TaskBar.js";
 
 export class PhotologController {
-    constructor(CurationService, BlogService, View) {
+    constructor(CurationService, PhotologService, View) {
         this.curation_service = CurationService;
-        this.original_service = BlogService;
+        this.photolog_service = PhotologService;
         this.section_view = View;
 
         this._BASE_PATH = "/assets/data/blog/photolog/";
@@ -44,7 +44,7 @@ export class PhotologController {
      * Section Header와 연결됨
      */
     async presentSectionHeaderContent(config) {
-        const data = await this.original_service.getPhotolog();
+        const data = await this.photolog_service.getDtoMap();
 
         let items;
         if (parseInt(taskbar.taskBarElement.dataset.column) > 2) {
@@ -79,7 +79,7 @@ export class PhotologController {
             this._BASE_PATH + key + '/' + value.contentUrl
         );
 
-        const db = await this.original_service.getPhotologRecord(key);
+        const db = await this.photolog_service.getPhotologRecord(key);
 
         let photolog_item_detail_el = null;
         if (type === 'curation-post') {

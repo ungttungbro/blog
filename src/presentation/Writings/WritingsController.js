@@ -7,9 +7,9 @@ import { taskbar } from "../../modules/taskbar/TaskBar.js";
 import { WritingsConfig } from "./WritingsConfig.js";
 
 export class WritingsController {
-    constructor(CurationService, BlogService, View) {
+    constructor(CurationService, WritingsService, View) {
         this.curation_service = CurationService;
-        this.original_service = BlogService;
+        this.writings_service = WritingsService;
         this.section_view = View;
 
         this._BASE_PATH = "/assets/data/blog/writings/";
@@ -46,7 +46,7 @@ export class WritingsController {
      * Section Header와 연결됨
      */
     async presentSectionHeaderContent(config) {
-        const data = await this.original_service.getWritings();
+        const data = await this.writings_service.getDtoMap();
 
         let items;
         if (taskbar.taskBarElement.dataset.column > 2) {
