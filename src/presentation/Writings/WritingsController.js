@@ -2,7 +2,6 @@
 
 import { SiteLibrary } from "../../modules/common/SiteLibrary.js";
 import { Templates } from "../../modules/site/Templates.js";
-import { COMMON } from "../../modules/common/Constants.js";
 import { taskbar } from "../../modules/taskbar/TaskBar.js";
 import { WritingsConfig } from "./WritingsConfig.js";
 
@@ -71,7 +70,7 @@ export class WritingsController {
             'landscape', 1.3, 0.8, 0, 0,
             items,
             null,
-            COMMON.COPYRIGHT
+            Templates.COPYRIGHT
         );
     }
 
@@ -109,7 +108,7 @@ export class WritingsController {
                 value.orientation, 1.1, 0.8, 0, 0,
                 null, 
                 Templates.createContentPanel('writings-section-item-panel', frag), 
-                COMMON.COPYRIGHT
+                Templates.COPYRIGHT
             );
 
             const viewer_el = document.getElementById(value.id);

@@ -1,6 +1,5 @@
 'use strict';
 
-import { COMMON } from "../../modules/common/Constants.js";
 import { SiteLibrary } from "../../modules/common/SiteLibrary.js";
 import { Templates } from "../../modules/site/Templates.js";
 import { ArchiveConfig } from "./ArchiveConfig.js";
@@ -81,7 +80,7 @@ export class ArchiveSection {
             'portrait', 0, 0, 0.8, 1.15,
             this.generateSectionItems('header', await this.getOriginalDTO(), config),
             null,
-            COMMON.COPYRIGHT
+            Templates.COPYRIGHT
         );
 
         const element = document.getElementById(config.ListViewerId);
@@ -173,7 +172,7 @@ export class ArchiveSection {
             value.orientation, 1.7, 1.4, 0, 0,
             null, 
             frag, 
-            COMMON.COPYRIGHT
+            Templates.COPYRIGHT
         );
 
         const viewer_el = document.getElementById(value.id);

@@ -2,7 +2,6 @@
 
 import { SiteLibrary } from "../../modules/common/SiteLibrary.js";
 import { Templates } from "../../modules/site/Templates.js";
-import { COMMON } from "../../modules/common/Constants.js";
 import { taskbar } from "../../modules/taskbar/TaskBar.js";
 
 export class LifelogController {
@@ -67,7 +66,7 @@ export class LifelogController {
             'landscape', 1.9, 1.2, 0, 0,
             items,
             null,
-            COMMON.COPYRIGHT
+            Templates.COPYRIGHT
         );
     }
 
@@ -101,7 +100,7 @@ export class LifelogController {
                 value.orientation, 1, 1.01, 0.8, 1.3,
                 null,
                 data,
-                COMMON.COPYRIGHT
+                Templates.COPYRIGHT
             );
            
             const viewer_el = document.getElementById(value.id);

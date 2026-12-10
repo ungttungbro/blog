@@ -2,7 +2,6 @@
 
 import { SiteLibrary } from "../../modules/common/SiteLibrary.js";
 import { Templates } from "../../modules/site/Templates.js";
-import { COMMON } from "../../modules/common/Constants.js";
 import { taskbar } from "../../modules/taskbar/TaskBar.js";
 
 export class PhotologController {
@@ -67,7 +66,7 @@ export class PhotologController {
             'landscape', 1.4, 0.7, 0, 0,
             items,
             null,
-            COMMON.COPYRIGHT
+            Templates.COPYRIGHT
         );
     }
 
@@ -127,7 +126,7 @@ export class PhotologController {
                 db.get(key).orientation, 1.3, 0.7, 0, 0,
                 null,
                 photolog_item_detail_el,       
-                COMMON.COPYRIGHT  
+                Templates.COPYRIGHT  
             );
 
             const el = document.getElementById(db.get(key).id);

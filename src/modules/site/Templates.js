@@ -1,18 +1,18 @@
 import { SiteLibrary } from "../common/SiteLibrary.js";
-
 import { ViewerWindowProcessRegistry } from "../viewerWindow/ViewerWindowProcessRegistry.js";
 import { ViewerStateManager } from "../viewerWindow/ViewerStateManager.js";
 import { viewerConfig } from "../viewerWindow/viewerConfig.js";
 import { ViewerWindow } from "../viewerWindow/ViewerWindow.js";
-
 import { shell } from "../shell/Shell.js";
 import { taskbar } from "../taskbar/TaskBar.js";
-
-import { COMMON } from "../common/Constants.js";
 
 export class Templates {
     constructor() {}
     async initialize() {}
+
+    static COPYRIGHT = 'Jonas';
+    static TASKBAR_PREFIX = 'task-bar-item-';
+    static VIEWER_PREFIX = 'viewer-content-';
 
     static createSectionHeader(img_id, caption_id, class_name, icon_path, text, icon_alt) {
         const section_header_box = document.createElement('div');
@@ -143,7 +143,7 @@ export class Templates {
             this.mountViewerContents(
                 section_name,
                 config,
-                COMMON.TASKBAR_PREFIX + id,
+                this.TASKBAR_PREFIX + id,
                 header,
                 contents,
                 footer

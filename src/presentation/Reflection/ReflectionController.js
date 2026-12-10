@@ -2,7 +2,6 @@
 
 import { SiteLibrary } from "../../modules/common/SiteLibrary.js";
 import { Templates } from "../../modules/site/Templates.js";
-import { COMMON } from "../../modules/common/Constants.js";
 import { taskbar } from "../../modules/taskbar/TaskBar.js";
 
 export class ReflectionController {
@@ -67,7 +66,7 @@ export class ReflectionController {
             'landscape', 1.8, 1.2, 0, 0,
             items,
             null,
-            COMMON.COPYRIGHT
+            Templates.COPYRIGHT
         );
     }
 
@@ -105,7 +104,7 @@ export class ReflectionController {
                 value.orientation, 1.6, 1.3, 0, 0,
                 null, 
                 Templates.createContentPanel('reflection-section-item-panel', frag), 
-                COMMON.COPYRIGHT
+                Templates.COPYRIGHT
             );
 
             const viewer_el = document.getElementById(value.id);
