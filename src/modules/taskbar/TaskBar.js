@@ -73,6 +73,7 @@ export class TaskBar {
         if (!group_items) return;
 
         group_items.appendChild(task_item);
+        group_items.appendChild(document.createElement('hr'));
     }
 
     unmount(task_bar_item_id, target_id) {

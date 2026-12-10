@@ -38,13 +38,8 @@ export default class Main {
   async initialize(){
     await Promise.all([
       this.curation_service.initialize(),
-      this.archive_service.initialize(),
-      this.lifelog_service.initialize(),
-      this.photolog_service.initialize(),
-      this.reflection_service.initialize(),
-      this.writings_service.initialize(),
       shell.initialize(this.taskbar)
-    ]);    
+    ]);
   }
 
   async display() {

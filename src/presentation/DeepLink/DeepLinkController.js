@@ -65,20 +65,40 @@ export class DeepLinkController {
     async getContentByParams(params) {
         const section = params.get(this._SECTION_NAME);
         const id = params.get(this._ID);
-        const record = await this.getContentByParams(section, id);
+        const record = await this.getContent(section, id);
 
         return record;
     }
 
-    async getContentByParams(section, id) {        
+    async getContent(section, id) {        
         let data = null;
 
         switch(section) {
-            case 'writings' : data = await WritingsService.getDtoMap(); break;
-            case 'lifelog' : data = await LifelogService.getDtoMap(); break;
-            case 'archive' : data = await ArchiveService.getDtoMap(); break;
-            case 'reflection' : data = await ReflectionService.getDtoMap(); break;
-            case 'photolog' : data = await PhotologService.getDtoMap(); break;
+            case 'writings' : {
+                data = await new WritingsService().getDtoMap(); 
+                break;
+            }
+
+            case 'lifelog' : { 
+                data = await new LifelogService().getDtoMap(); 
+                break;
+            }
+
+            case 'archive' : { 
+                data = await new ArchiveService().getDtoMap(); 
+                break;
+            }
+
+            case 'reflection' : { 
+                data = await new ReflectionService().getDtoMap(); 
+                break;
+            }
+
+            case 'photolog' : { 
+                data = await new PhotologService().getDtoMap(); 
+                break;
+            }
+
             default : return;
         }
 

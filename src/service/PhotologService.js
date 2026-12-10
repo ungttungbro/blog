@@ -4,7 +4,9 @@ import { SiteLibrary } from "../modules/common/SiteLibrary.js";
 import { BlogDAO } from '../dao/BlogDAO.js';
 
 export class PhotologService {
-    constructor() {}
+    constructor() {
+        this.initialize();
+    }
 
     async initialize() {
         this.dao = await BlogDAO.create();

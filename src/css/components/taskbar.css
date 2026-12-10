@@ -84,6 +84,10 @@
   visibility: hidden;
 }
 
+#taskbar .task-group-items hr:last-of-type {
+  display: none;
+}
+
 #taskbar .task-group-items .task-bar-item-caption {
   font-weight: normal;
 }
